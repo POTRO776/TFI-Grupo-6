@@ -1,0 +1,134 @@
+[DOC_ID: ARQUITECTURA_Y_STACK_APP]
+Título: Arquitectura Técnica y Stack Tecnológico de la Aplicación
+Contenido: La aplicación "TFI_Grupo_6_2026: Clasificación de Coberturas del suelo con Agentes IA" fue diseñada en el marco de la Diplomatura Universitaria ISBIA - Lidesia - FCEFyN (UNC) como una plataforma modular de teledetección asistida por Inteligencia Artificial y Agentes ReAct para el Grupo_6_2026. Su arquitectura está compuesta por los siguientes componentes clave:
+1. Capa de Frontend y Visualización Geoespacial:
+- Streamlit (Python): Framework reactivo para la interfaz web.
+- Folium & streamlit-folium: Visor de mapas satelitales multicapa con selector interactivo (Google Satélite Híbrido, Google Maps Calles/Rutas, Google Terreno/Relieve, Google Satélite Limpio, OpenStreetMap y Esri World Imagery), herramientas de dibujo vectorial (Draw) para delimitar polígonos/rectángulos y superposición de rásters clasificados (ImageOverlay) con georreferenciación exacta y persistencia de zoom/posición.
+2. Motor de Datos Satelitales e Inferencia de Modelos (Backend Geoespacial):
+- STAC API de Microsoft Planetary Computer (pystac_client, planetary_computer): Permite consultar escenas satelitales abiertas de Sentinel-2 L2A y colecciones globales de ESA WorldCover en tiempo real sin descargar escenas completas.
+- Rasterio & GDAL: Lectura remota por ventanas espaciales (windowed reading) vía HTTP sobre Cloud-Optimized GeoTIFFs (COGs), transformando automáticamente coordenadas EPSG:4326 (WGS84) al sistema de proyección nativo (UTM) mediante transform_bounds.
+- Modelo IA ESA WorldCover 10m (ESA/VITO): Red neuronal profunda que clasifica la superficie terrestre a 10 metros de resolución en 8+ clases (Bosque Nativo, Cultivos Agrícolas, Matorral, Pastizales, Suelo Desnudo, Cuerpos de Agua, Construido, Humedales).
+- Procesamiento Radiométrico Multiespectral: Sentinel-2 L2A con extracción de bandas B04 (Rojo) y B08 (NIR) a 10m y cálculo de NDVI píxel a píxel: (NIR - RED) / (NIR + RED).
+- NumPy & Matplotlib: Procesamiento matricial de píxeles, cálculo de superficies (1 px = 100 m² = 0.01 ha), matrices de colores RGBA y generación de cartografía temática exportada a PNG.
+- Geocodificación Inversa Administrativa (services/geo_admin_service.py): Identificación oficial de Provincia, Departamento/Partido y Municipio en Argentina vía API Georef (IGN) con fallback a OpenStreetMap Nominatim.
+3. Cerebro del Agente y Orquestación (ReAct):
+- Patrón ReAct (Reasoning + Acting): El agente implementa un ciclo iterativo de Pensamiento (Thought), Acción (Action: invocación de herramientas registradas) y Observación (Observation: retorno de métricas reales).
+- Registro Modular de Herramientas (ToolRegistry): Arquitectura extensible en tools/ donde cada funcionalidad (clasificación IA, consulta de catálogo STAC, series temporales, RAG) se registra como una herramienta independiente.
+- Motor Híbrido LLM / Sintetizador Determinístico: Compatible con modelos de lenguaje vía API (OpenAI/HuggingFace) y dotado de un sintetizador analítico que extrae métricas reales del procesamiento satelital para emitir diagnósticos técnicos cuantitativos.
+4. Módulo RAG (Retrieval-Augmented Generation):
+- SimpleKnowledgeBase (rag/vector_store.py): Motor de recuperación documental local indexado por fragmentos [DOC_ID] para fundamentar las respuestas del asistente con documentación técnica del stack, comparativa de imágenes, geocodificación y guías metodológicas.
+
+[DOC_ID: GEOCODIFICACION_ADMINISTRATIVA_ARGENTINA]
+Título: Identificación de Jurisdicción y División Política en Argentina (IGN Georef)
+Contenido: Para determinar automáticamente en qué Provincia, Departamento/Partido y Municipio/Localidad se encuentra el área delimitada o clasificada, la aplicación implementa el servicio services/geo_admin_service.py:
+1. Cálculo de Centroide del Polígono / BBox:
+- A partir de las coordenadas del polígono trazado por el usuario o del Bounding Box activo [min_lon, min_lat, max_lon, max_lat], se calcula el punto medio geográfico (centroide: latitud y longitud).
+2. Opciones Técnicas de Geocodificación Inversa:
+- Opción A: API Georef Oficial del Instituto Geográfico Nacional (IGN) / Datos Abiertos del Gobierno Argentino (https://apis.datos.gob.ar/georef/api/ubicacion?lat=...&lon=...). Es el método oficial, no requiere claves ni token, es ultra rápido y devuelve la división política estandarizada de Argentina (Provincia, Departamento, Municipio).
+- Opción B: Nominatim (OpenStreetMap): Servicio global de georreferenciación inversa utilizado como contingencia o respaldo (fallback) en caso de interrupción de red o áreas limítrofes.
+- Opción C: Spatial Join Local (Shapefile / GeoJSON IGN): Permite cruces espaciales 100% offline mediante GeoPandas y Shapely contra capas vectoriales de departamentos descargadas localmente.
+3. Integración en la Aplicación:
+- El resultado se almacena en el caché de Streamlit (@st.cache_data) para evitar consultas redundantes y se muestra en una tarjeta informativa bajo el mapa, en las métricas de clasificación y dentro del contexto que analiza el Asistente ReAct.
+
+[DOC_ID: CAPAS_BASE_GOOGLE_MAPS]
+Título: Capas Base y Proveedores de Mapas en el Visor Folium
+Contenido: El visor cartográfico incorpora un menú de capas desplegable (LayerControl) que permite alternar entre múltiples cartografías base de alta calidad:
+1. Google Híbrido (lyrs=y): Combina la fotografía satelital de alta resolución espacial de Google con una capa vectorial superpuesta de rutas nacionales/provinciales, caminos rurales, nombres de ciudades y límites territoriales. Es la capa recomendada para navegación territorial y loteo.
+2. Google Maps Calles (lyrs=m): Mapa vectorial tradicional de Google con énfasis en trama urbana, red vial y toponimia.
+3. Google Terreno (lyrs=p): Mapa topográfico con sombreado de relieve y curvas de nivel, útil para análisis de cuencas y geomorfología.
+4. Google Satélite Puro (lyrs=s): Ortofotografía satelital limpia sin rótulos ni etiquetas vectoriales.
+5. OpenStreetMap (OSM): Cartografía comunitaria de código abierto.
+6. Esri World Imagery (ArcGIS): Ortomosaico satelital de alta resolución de Esri.
+Las clasificaciones generadas (ráster RGBA) y los polígonos dibujados por el usuario se montan como capas independientes que pueden activarse o desactivarse selectivamente sobre cualquiera de estos fondos.
+
+[DOC_ID: COMPARATIVA_FUENTES_IA_VS_UMBRALIZACION]
+Título: Comparativa de Imágenes y Datos: Modelo IA (ESA WorldCover) vs. Umbralización Radiométrica (Sentinel-2)
+Contenido: La aplicación ofrece dos métodos de clasificación con orígenes de datos y metodologías satelitales claramente diferenciadas:
+1. Modelo de IA Deep Learning: ESA WorldCover (10m):
+- ¿Qué imágenes utiliza?: No utiliza una sola fotografía de un día particular. Emplea un mosaico anual compuesto multitemporal y multisensor integrado a lo largo de todo el año (disponible para 2020 y 2021).
+- Sensores combinados: Fusiona series temporales completas de Sentinel-2 (óptico multiespectral en 13 bandas a lo largo de las 4 estaciones) con Sentinel-1 (Radar de Apertura Sintética SAR en Banda C, polarizaciones VV y VH). El radar SAR permite penetrar la nubosidad y medir la estructura volumétrica del dosel arbóreo, rugosidad y humedad.
+- Modelo de IA: Redes Neuronales Convolucionales Profundas (Deep Learning CNN / U-Net) entrenadas por la ESA y VITO con millones de puntos validados en terreno.
+- Coberturas resultantes: 8+ clases taxonómicas estructurales (Bosque Nativo/Árboles, Cultivos Agrícolas, Matorral/Arbustal, Pastizal/Sabana, Suelo Desnudo, Cuerpos de Agua, Humedales Herbáceos, Urbano/Construido).
+- Aplicación principal: Identificar la matriz estructural del territorio (diferenciar bosque nativo, zonas de cultivo consolidado, humedales y pasturas).
+
+2. Umbralización Radiométrica: Sentinel-2 L2A (NDVI a 10m):
+- ¿Qué imágenes utiliza?: Utiliza una escena satelital mono-temporal puntual (una fecha y hora exacta seleccionada del catálogo histórico entre 2020 y 2024).
+- Bandas espectrales: Descarga directamente las bandas brutas de reflectancia de superficie (Bottom of Atmosphere BOA): Banda B04 (Rojo a 665 nm) y Banda B08 (Infrarrojo Cercano / NIR a 842 nm) a 10 metros de resolución espacial.
+- Algoritmo: Cálculo del índice biofísico NDVI = (B08 - B04) / (B08 + B04) y segmentación por umbral de vigor fotosintético (ej. NDVI >= 0.35 para vegetación activa).
+- Coberturas resultantes: 3 clases biofísicas instantáneas (Vegetación con vigor activo, Suelo Desnudo/Barbecho/Rastrojo seco, Cuerpos de Agua/Sombras).
+- Aplicación principal: Monitorear el estado fenológico instantáneo del lote en una fecha histórica precisa (verificar si en un mes específico el lote tenía cultivo verde, estaba en barbecho seco o inundado).
+
+[DOC_ID: GUIA_MODIFICACION_E_INTERVENCION]
+Título: Guía Práctica de Intervención y Modificación del Código
+Contenido: Para que los profesionales del Grupo_6_2026 puedan intervenir, adaptar o extender la aplicación según sus necesidades agronómicas, hídricas o ambientales:
+1. Modificar el Área de Interés por Defecto o Coordenadas:
+- En services/real_satellite_service.py y app.py, ajustar la constante DEFAULT_BBOX = [lon_min, lat_min, lon_max, lat_max] y el centro inicial (Laguna Mar Chiquita: [-30.60, -62.65]).
+2. Modificar Umbrales Biofísicos o Algoritmos de Clasificación:
+- En services/real_satellite_service.py -> función fetch_and_classify_real_scene(), se puede cambiar el umbral de vegetación ndvi_threshold (por defecto 0.35), o incorporar nuevos índices como NDWI (agua: (B03-B08)/(B03+B08)) o NBR (quemas).
+3. Agregar Nuevas Herramientas al Agente ReAct:
+- Crear una función en tools/ que reciba parámetros en texto y devuelva un string o JSON con métricas.
+- Registrarla en tools/__init__.py utilizando default_registry.register(Tool(name="...", description="...", func=tu_funcion)).
+4. Personalizar la Interfaz de Usuario:
+- En app.py, se pueden ajustar los filtros temporales de fechas, agregar nuevos widgets de Streamlit (sliders, selectbox), cambiar colores del mapa o agregar gráficos interactivos adicionales.
+5. Ampliar la Base Documental RAG:
+- Agregar nuevos bloques de texto con el formato [DOC_ID: IDENTIFICADOR], Título y Contenido en el archivo rag/data/corpus_ejemplo.txt.
+
+[DOC_ID: GUIA_METODOLOGICA_INDICES_Y_COBERTURAS]
+Título: Guía Metodológica de Teledetección y Monitoreo Biofísico Agroambiental
+Contenido: El índice NDVI (Normalized Difference Vegetation Index) cuantifica el vigor fotosintético de la vegetación en un rango de -1 a 1.
+- Coberturas de vegetación densa y activa (bosques continuos, cultivos en pleno desarrollo vegetativo) presentan valores de NDVI entre 0.60 y 0.85.
+- Pastizales naturales, matorrales y sabanas presentan valores entre 0.35 y 0.55 según la estación del año.
+- Suelo desnudo, barbechos y rastrojos secos oscilan entre 0.05 y 0.30.
+- Cuerpos de agua y sombras topográficas presentan valores negativos o cercanos a cero (NDVI < 0.05).
+El análisis cuantitativo de coberturas a 10 metros permite calcular con precisión la superficie en hectáreas (1 píxel de 10m x 10m = 100 m² = 0.01 hectáreas), facilitando diagnósticos directos de balance territorial agrícola, forestal e hídrico.
+
+[DOC_ID: ARQUITECTURA_AGENTE_REACT_VS_LANGCHAIN]
+Título: Arquitectura del Agente Inteligente: ReAct Nativo vs. Framework LangChain y Rendimiento
+Contenido: Este proyecto implementa un agente bajo el paradigma ReAct (Reasoning + Acting) desarrollado de forma nativa ("from scratch" en Python puro) en lugar de emplear librerías de alto nivel como LangChain. A continuación se detallan las consideraciones técnicas, de rendimiento y arquitectónicas:
+
+1. ¿Cómo está sustentado el Agente en este proyecto?:
+- Paradigma ReAct: Ciclo iterativo formal compuesto por Pensamiento (Thought) -> Acción (Action: invocación de herramienta con parámetros) -> Observación (Observation: retorno de datos reales) -> Respuesta Final (FINAL: síntesis para el usuario).
+- Componentes modulares del código:
+  * System Prompt estructurado (agent/prompts.py): Define el rol especializado en teledetección/ISBIA y el protocolo de interacción estricto.
+  * Parser léxico por Regex (agent/parser.py): Analiza las salidas del LLM de forma determinista para separar el razonamiento de la orden ejecutable de acción.
+  * Registro desacoplado de herramientas (tools/base.py - Tool y ToolRegistry): Permite registrar herramientas satelitales (WorldCover, Sentinel-2, NDVI, STAC y RAG) de forma modular.
+  * Bucle orquestador de control (agent/core.py - GeoReActAgent): Ejecuta hasta max_steps iteraciones, invoca el cliente OpenAI/HuggingFace y retorna la traza de pasos paso a paso para su visualización en Streamlit.
+
+2. Distinción Conceptual: Paradigma ReAct vs. Framework LangChain:
+- ReAct (Yao et al., 2022) es un patrón de diseño conceptual o técnica de prompting para que los LLMs razonen y utilicen herramientas externas de manera intercalada.
+- LangChain es un framework de software que encapsula y provee implementaciones prediseñadas de agentes (como create_react_agent o AgentExecutor) y flujos en grafos (LangGraph).
+
+3. Comparativa de Rendimiento (Performance) y Recursos:
+- Latencia y Tiempo de Respuesta: El 90-95% del tiempo total corresponde a la inferencia y latencia de red del LLM. No obstante, ReAct nativo posee una sobrecarga de CPU casi nula (<1 ms) al procesar directamente con expresiones regulares, mientras que LangChain añade capas de serialización Pydantic, validaciones intermedias y callbacks.
+- Consumo de Tokens y Costos: La implementación nativa utiliza un prompt compacto y 100% específico para el dominio agroambiental, reduciendo el consumo de tokens de entrada en cada turno del bucle ReAct en comparación con los prompts genéricos y extensos de LangChain.
+- Huella de Memoria y Tiempo de Arranque (Cold Start): ReAct nativo utiliza únicamente la librería cliente estándar openai y módulos nativos de Python. LangChain requiere decenas de dependencias cruzadas (>300 MB en disco), aumentando el consumo de memoria RAM y el tiempo de inicio de la aplicación en Streamlit.
+
+4. Depuración, Estabilidad y Mantenimiento:
+- Depuración (Debugging): La traza del agente nativo es una lista limpia de diccionarios que se inspecciona y renderiza directamente en la interfaz. LangChain genera árboles de error (stack traces) de múltiples niveles que dificultan la resolución de problemas.
+- Estabilidad de Código: ReAct nativo es inmune a cambios bruscos de versiones. LangChain experimenta frecuentes deprecaciones y modificaciones en la firma de sus métodos entre versiones menores.
+
+5. Justificación Académica y Práctica para el TFI (Diplomatura ISBIA - FCEFyN UNC):
+- La construcción nativa del agente evidencia un entendimiento riguroso de la mecánica interna de los agentes autónomos con uso de herramientas (Tool Use), eliminando la dependencia de "cajas negras" y garantizando total control, transparencia y fiabilidad en el análisis de coberturas terrestres.
+
+[DOC_ID: HARNESS_CIBERSEGURIDAD_SANDBOX_CONTENEDORES]
+Título: Articulación de Agent Harness, Ciberseguridad (Guardrails), Sandbox y Contenedores en el Proyecto
+Contenido: Para cumplir con los estándares de Ingeniería de Soluciones Basadas en IA (Diplomatura ISBIA - FCEFyN UNC), el sistema envuelve al agente GeoReAct con cuatro capas desacopladas de ingeniería:
+
+1. Agent Harness (Arnés de Ejecución y Evaluación - agent/core.py y agent/harness.py):
+- Runtime Harness: Controla el ciclo de vida del agente limitando las iteraciones (AGENT_MAX_STEPS = 7), aplicando parseo determinístico por expresiones regulares (agent/parser.py), registrando telemetría de latencia por paso en la traza y activando un motor de contingencia (fallback local) si la API externa falla.
+- Evaluation Harness (agent/harness.py y eval_harness.py): Banco de pruebas automatizado con un Golden Dataset de casos de prueba agroambientales y de seguridad. Evalúa objetivamente: Precisión en Selección de Herramientas (Tool Selection Accuracy), Cumplimiento del Protocolo ReAct (Protocol Compliance), Bloqueo de Ataques (Security Pass Rate) y Latencia.
+
+2. Ciberseguridad en Sistemas Agénticos (Guardrails OWASP LLM Top 10 - agent/security.py):
+- Input Guardrail (OWASP LLM01 - Prompt Injection): Analiza la entrada del usuario antes del bucle ReAct para bloquear intentos de jailbreak ("ignorá las instrucciones anteriores", exfiltración de System Prompt o claves) e inyección de delimitadores falsos ("Observation:", "Action:").
+- Output Guardrail & Gestión de Secretos (OWASP LLM02): Enmascara automáticamente cualquier patrón de API Key (gsk_*, hf_*, sk-*) en salidas o errores y gestiona credenciales vía Streamlit Secrets (st.secrets) o variables de entorno (.env excluido en .gitignore).
+- Validación de Parámetros de Herramientas (OWASP LLM07): Previene ataques de Path Traversal (../) y valida esquemas de coordenadas geográficas EPSG:4326.
+
+3. Sandbox de Ejecución (Aislamiento en Dos Niveles - tools/base.py y Streamlit Cloud/Docker):
+- Sandbox de Aplicación (tools/base.py): Ejecuta cada herramienta dentro de un contenedor lógico con límite de tiempo (timeout de 45s vía ThreadPoolExecutor), lista blanca estricta de herramientas (sin eval/exec ni acceso a bash), enjaulado de archivos (Filesystem Jail restringido a /outputs y /data) y cuota máxima de superficie satelital (máx. 250.000 ha por consulta COG para prevenir agotamiento de memoria RAM / DoS OWASP LLM04).
+- Sandbox de Sistema Operativo: Aislamiento de procesos en contenedor Linux sin privilegios de root (non-root user) y con límites físicos de CPU y RAM.
+
+4. Contenedores y Despliegue Cloud/Híbrido (Streamlit Cloud + Dockerfile):
+- En Streamlit Community Cloud: La plataforma aprovisiona automáticamente un contenedor Linux aislado donde las capas de Python (Ciberseguridad, Harness y Sandbox) se ejecutan en vivo en cada petición sin necesidad de instalar servidores locales.
+- Especificación Docker (Dockerfile y docker-compose.yml): Garantiza reproducibilidad científica de las librerías C++ geoespaciales (GDAL, Rasterio, PROJ) y permite el despliegue soberano On-Premise en servidores institucionales de INTA o UNC con usuario no privilegiado (appuser) y límite de memoria RAM (2 GB).
+
+
