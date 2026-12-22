@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Informe individual - Jaco Ciollaro - Grupo 6</title>
+<style>
+@page { size: A4; margin: 18mm 17mm 19mm; }
+* { box-sizing: border-box; }
+body { font-family: Arial, Helvetica, sans-serif; color: #24313a; font-size: 10.2pt; line-height: 1.48; margin: 0; }
+h1, h2, h3 { color: #174c62; line-height: 1.22; }
+h1 { font-size: 24pt; margin: 0 0 10pt; }
+h2 { font-size: 15pt; margin: 20pt 0 7pt; border-bottom: 1px solid #b8cbd2; padding-bottom: 4pt; }
+h3 { font-size: 11.5pt; margin: 13pt 0 4pt; }
+p { margin: 5pt 0 8pt; }
+ul { margin: 5pt 0 9pt; padding-left: 21pt; }
+li { margin: 3pt 0; }
+a { color: #126a83; word-break: break-word; }
+.cover { min-height: 250mm; display: flex; flex-direction: column; justify-content: center; text-align: center; page-break-after: always; }
+.cover .eyebrow { letter-spacing: 2px; text-transform: uppercase; color: #4b7f83; font-weight: bold; font-size: 9.5pt; }
+.cover h1 { margin-top: 22pt; }
+.cover h2 { border: 0; font-size: 18pt; margin: 5pt 0; }
+.meta { margin: 27pt auto 0; max-width: 145mm; text-align: left; background: #f0f5f6; padding: 14pt 18pt; border-left: 4px solid #4b8c7d; }
+.callout { background: #eef5f7; border-left: 3px solid #4b8c7d; padding: 8pt 11pt; margin: 9pt 0; }
+.small { font-size: 8.7pt; color: #53636b; }
+table { width: 100%; border-collapse: collapse; margin: 8pt 0 12pt; font-size: 8.5pt; }
+th, td { border: 1px solid #cbd6da; padding: 5.5pt; vertical-align: top; }
+th { background: #e8f0f2; color: #174c62; text-align: left; }
+tr:nth-child(even) td { background: #f8fafb; }
+footer { margin-top: 20pt; padding-top: 6pt; border-top: 1px solid #ccd5d8; color: #65747b; font-size: 8pt; }
+
+.appendix { page-break-before: always; }
+.appendix h3 { font-size: 15pt; margin-top: 20pt; border-bottom: 1px solid #b8cbd2; padding-bottom: 4pt; }
+.appendix h4 { font-size: 12pt; margin-top: 16pt; color: #174c62; }
+.appendix h5 { font-size: 10.5pt; margin-top: 13pt; color: #315e6d; }
+.appendix p, .appendix li { font-size: 9.3pt; line-height: 1.4; }
+.appendix code { font-family: Consolas, monospace; font-size: 8.5pt; background: #f1f3f4; padding: 1pt 3pt; }
+</style>
+</head>
+<body>
+<section class="cover">
+  <div class="eyebrow">Diplomatura Universitaria ISBIA · Lidesia · FCEFyN · UNC</div>
+  <h1>Informe de avance individual</h1>
+  <h2>Trabajo Final Integrador · Grupo 6</h2>
+  <p><strong>Jaco Ciollaro</strong></p>
+  <div class="meta">
+    <p><strong>Número de grupo:</strong> 6</p>
+    <p><strong>Rol:</strong> Programador secundario</p>
+    <p><strong>Tutor:</strong> Sandro</p>
+    <p><strong>Proyecto:</strong> Plataforma geoambiental para el análisis de coberturas, vegetación, urbanización e hidrología asistida por IA</p>
+    <p><strong>Repositorio:</strong> <a href="https://github.com/intacalculemus/AG_TFI_diplo">github.com/intacalculemus/AG_TFI_diplo</a></p>
+    <p><strong>Fecha:</strong> 16 de diciembre de 2026</p>
+  </div>
+</section>
+
+<h2>1. Presentación y rol dentro del proyecto</h2>
+<p>Integro el Grupo 6 con el rol de programador secundario. Participo en el desarrollo y la revisión de una plataforma web geoespacial orientada a analizar coberturas terrestres, vegetación mediante NDVI, relieve e hidrología exploratoria y características urbanas. Utilizo el repositorio compartido del proyecto como principal fuente de evidencia y registro del trabajo realizado.</p>
+<p>Mi participación combina dos formas de trabajo: defino necesidades y criterios de revisión, y utilizo asistencia de inteligencia artificial para apoyar tareas técnicas. También reviso lo que produce la herramienta, verifico las funciones solicitadas y decido si el resultado corresponde a lo pedido antes de considerarlo terminado. No atribuyo al proyecto ni a mi aporte resultados que no hayan sido probados o documentados.</p>
+
+<h2>2. Aportes personales al proyecto</h2>
+<p>Durante el desarrollo participé en la prueba y validación de las nuevas funciones incorporadas al proyecto. Revisé los cambios realizados en la aplicación y comprobé que las funciones agregadas estuvieran disponibles y respondieran según lo esperado.</p>
+<p>También participé en la mejora de la interfaz. Identifiqué elementos que podían simplificarse y revisé una versión más clara y directa de la interfaz existente, para facilitar el uso de los análisis disponibles. Verifiqué la interfaz principal y las funciones generales de la aplicación, incluyendo los recorridos de búsqueda, selección de área y consulta de resultados que pertenecen al flujo desarrollado por el grupo.</p>
+<p>Además, probé la versión completa de la aplicación para evaluar que sus componentes funcionaran de manera conjunta. Esta prueba fue una evaluación funcional de la aplicación; no fue el entrenamiento de modelos de machine learning ni una medición estadística de exactitud de las clasificaciones satelitales.</p>
+<div class="callout"><strong>Uso de asistencia de IA:</strong> cuando utilizo herramientas de IA para escribir código, modificar archivos o analizar información, reviso personalmente los cambios y los verifico antes de aceptarlos. Una parte de mi trabajo consiste precisamente en interpretar los resultados obtenidos, detectar errores y solicitar correcciones hasta lograr una versión que pueda explicar y utilizar.</div>
+
+<h2>3. Relación con las cápsulas optativas comprometidas</h2>
+<table>
+  <thead>
+    <tr><th>Cápsula</th><th>Mi aporte individual</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Infraestructura</td><td>No puedo acreditar todavía una implementación o modificación personal concreta de infraestructura. Por tanto, no incluyo infraestructura como aporte propio, aun cuando el proyecto contenga configuración Docker y despliegue desarrollado por el equipo.</td></tr>
+    <tr><td>Agentes n8n</td><td>No desarrollé ni verificé personalmente un workflow de n8n. No presento esta tecnología como parte de mi aporte individual.</td></tr>
+    <tr><td>Agentes LangChain</td><td>No desarrollé ni integré personalmente una solución con LangChain. El agente comprobado dentro de la aplicación está implementado con un ciclo propio de razonamiento y herramientas, no por LangChain.</td></tr>
+    <tr><td>Harness Engineering</td><td>No recuerdo haber realizado una tarea individual específica dentro de esta cápsula ni puedo identificar una evidencia personal para acreditar. Por ello, no atribuyo al proyecto de manera individual pruebas o desarrollos que no pueda respaldar con un registro concreto.</td></tr>
+    <tr><td>Entrenamiento y testeo ML</td><td>Probé la versión completa de la aplicación y sus funciones. No entrené modelos propios ni afirmo haberlo hecho. El proyecto consume clasificaciones publicadas por ESA y Esri/Impact Observatory, por lo que mi trabajo corresponde a pruebas funcionales de integración y visualización, no a entrenamiento o evaluación estadística de esos modelos.</td></tr>
+    <tr><td>PLN con IA generativa</td><td>Probé el funcionamiento conversacional del agente con las capacidades disponibles y revisé sus respuestas y herramientas dentro de la aplicación. Verifiqué los resultados antes de considerarlos válidos, pero no tengo una evidencia individual separada más específica para atribuirme el desarrollo del componente.</td></tr>
+    <tr><td>Analítica y dashboards</td><td>Revisé la interfaz y las funciones disponibles de analítica para comprobar su claridad y uso. Identifiqué mejoras para simplificar la interfaz antigua, pero no cuento con una referencia específica de una pantalla o componente que pueda atribuirme como desarrollo individual independiente.</td></tr>
+    <tr><td>Agentes n8n N2</td><td>No desarrollé ni verificé personalmente un workflow avanzado de n8n. No presento esta cápsula como aporte individual acreditable.</td></tr>
+    <tr><td>Asistente RAG N2</td><td>No desarrollé ni verificé personalmente una implementación individual de RAG, embeddings o recuperación avanzada. No atribuyo este componente a mi trabajo personal sin evidencia concreta.</td></tr>
+    <tr><td>Cierre del proyecto</td><td>En el cierre participé en la revisión de la aplicación y de los nuevos cambios. Mi aporte fue comprobar el estado de las funciones nuevas y solicitar ajustes cuando el resultado no era claro o no cumplía lo esperado.</td></tr>
+    <tr><td>Vibecoding</td><td>Utilicé la asistencia de IA para incorporar y revisar funciones nuevas. Verifiqué personalmente las funciones nuevas y los archivos de documentación o texto modificados, como parte de los documentos y resultados del proyecto.</td></tr>
+  </tbody>
+</table>
+
+<h2>4. Funciones nuevas y mejoras verificadas</h2>
+<p>Verifiqué las nuevas funciones incorporadas al proyecto durante su desarrollo. Revisé que los cambios estuvieran presentes, probé el comportamiento de la aplicación completa y comprobé que las funciones nuevas no alteraran los usos existentes de manera evidente. Cuando encontré algo confuso o incorrecto, pedí que se revisara y validé nuevamente el resultado.</p>
+<p>En la interfaz implementé una mejora práctica: participé en la simplificación de una interfaz que consideraba más compleja, con el propósito de que el recorrido principal fuera más claro. No puedo respaldar esta mejora con un enlace a un commit individual, pero sí la considero parte de mi trabajo de revisión y pedido de cambios.</p>
+
+<h2>5. Dificultades y aprendizaje</h2>
+<p>Una dificultad importante fue entender los datos que me entregaba la inteligencia artificial y los resultados de las herramientas del proyecto. Al principio no siempre podía relacionar directamente lo que veía en la aplicación con el origen de los datos, sus límites o el significado de una medida.</p>
+<p>Para superar esta dificultad, fui leyendo los resultados, comparándolos con la documentación disponible y tratando de entender qué hacía cada componente. Aprendí que no debo aceptar una respuesta técnica solo porque parezca convincente. Primero debo consultar los datos y el código disponible, verificar el resultado y separar las observaciones reales de las interpretaciones.</p>
+<p>También aprendí a distinguir entre una clasificación de cobertura, una huella urbana y un dato catastral o de campo. Comprendí que la tecnología geoespacial ofrece indicadores útiles, pero que su interpretación requiere conocer la resolución, la fuente y las condiciones de consulta.</p>
+
+<h2>6. Evidencia y alcance de la presentación</h2>
+<p>La evidencia disponible para esta presentación es el repositorio público del proyecto:</p>
+<p><a href="https://github.com/intacalculemus/AG_TFI_diplo">https://github.com/intacalculemus/AG_TFI_diplo</a></p>
+<p>No cuento con enlaces individuales a Colab ni con una URL pública confirmada de la aplicación. Tampoco identifiqué evidencias personales separadas para todas las cápsulas. Por eso separé claramente lo que probé o revisé personalmente de lo que no puedo acreditar como mi trabajo individual.</p>
+
+<h2>7. Conclusión</h2>
+<p>Mi aporte principal al proyecto fue la revisión funcional de las nuevas funciones, la prueba de la aplicación completa, la colaboración en la simplificación de la interfaz y la validación de documentos y cambios con asistencia de inteligencia artificial. Cuando utilizo IA, combino su apoyo técnico con la definición de mis requerimientos, la lectura de los resultados y la comprobación posterior.</p>
+<p>Este proceso me permitió mejorar mi comprensión del desarrollo geoespacial y de las aplicaciones asistidas por IA. También me permitió reconocer la importancia de explicar límites, verificar evidencias y no atribuir conclusiones exageradas a los datos o a mi participación.</p>
+
+<section class="appendix">
+<h2>8. Bitácora completa de cambios del proyecto</h2>
+<p>En esta sección incorporo íntegramente la bitácora técnica del Grupo 6 para dejar constancia del desarrollo, las pruebas y los resultados documentados. La bitácora describe trabajo del proyecto en conjunto; no atribuyo automáticamente cada cambio técnico a mi autoría individual. Mi contribución personal se limita a las actividades que describí en las secciones anteriores: pedir y revisar funciones, probar la aplicación y verificar los cambios con asistencia de IA.</p>
+<h3>Bitácora de cambios del proyecto</h3>
+<p>Este documento explica, en lenguaje funcional y técnico, los cambios aplicados al proyecto desde que se comenzó a trabajar sobre la nueva versión de <code>AG_TFI_diplo</code>. Se actualizará a medida que se incorporen nuevas mejoras, para que el equipo pueda entender qué se modificó, por qué se hizo y cómo se verificó.</p>
+<h4>Contexto</h4>
+<p>El trabajo se realizó sobre la versión nueva del repositorio. El objetivo de esta etapa fue permitir que los análisis geoespaciales usen polígonos dibujados en el mapa y que los resultados se calculen sobre el área seleccionada, excluyendo píxeles satelitales no confiables. Antes, varios flujos trabajaban principalmente con el rectángulo envolvente (BBox) y el NDVI podía confundir sombras con agua.</p>
+<h4>Cambios realizados</h4>
+<h5>1. Selección de áreas mediante polígonos</h5>
+<p><strong>Necesidad:</strong> Un rectángulo puede incluir superficies ajenas al establecimiento o cuenca que se desea analizar. Un polígono permite delinear una forma más cercana al límite real del área de interés.</p>
+<p><strong>Qué se cambió:</strong> La interfaz permite dibujar polígonos, además de rectángulos. La geometría dibujada se conserva como GeoJSON y se propaga a los análisis, en lugar de usar solamente su BBox.</p>
+<p><strong>Cómo funciona:</strong> El BBox de la geometría se sigue utilizando para localizar y leer una ventana ráster acotada. Después, el polígono se transforma al sistema de coordenadas del ráster y se rasteriza para decidir qué celdas pertenecen al área seleccionada. Se consideran las celdas cuyo centro está dentro del polígono (<code>all_touched=False</code>); por eso las hectáreas informadas son estimaciones a la resolución del ráster y no una medición vectorial exacta del área.</p>
+<p><strong>Componentes relacionados:</strong> <code>app.py</code>, <code>services/raster_utils.py</code>, <code>services/real_satellite_service.py</code>, <code>services/drainage_service.py</code> y las herramientas espaciales de <code>tools/</code>.</p>
+<h5>2. Aplicación de la geometría a las clasificaciones de cobertura</h5>
+<p><strong>Necesidad:</strong> Al analizar solo el BBox, podían entrar en los totales píxeles ubicados fuera del polígono dibujado.</p>
+<p><strong>Qué se cambió:</strong> Los análisis de cobertura —incluidos ESA WorldCover y la clasificación Sentinel-2— aplican la geometría de selección a los píxeles considerados. Las estadísticas y las visualizaciones se limitan al área seleccionada.</p>
+<p><strong>Resultado esperado:</strong> Las hectáreas y porcentajes representan los píxeles incluidos dentro del polígono y que además pasan los controles de validez propios del análisis.</p>
+<p><strong>Componentes relacionados:</strong> <code>services/real_satellite_service.py</code> y <code>services/raster_utils.py</code>.</p>
+<h5>3. Máscara de calidad para Sentinel-2 con SCL</h5>
+<p><strong>Necesidad:</strong> Las bandas B04 (rojo) y B08 (infrarrojo cercano) pueden contener píxeles con nubes, sombras, nieve, datos ausentes o valores defectuosos. Si se usan para calcular NDVI sin filtrarlos, el resultado puede ser engañoso.</p>
+<p><strong>Qué se cambió:</strong> El procesamiento obtiene también la banda SCL de Sentinel-2. Como SCL tiene resolución de 20 m y B04/B08 se procesan a 10 m, se alinea a la grilla de 10 m mediante vecino más cercano. Se excluyen las clases SCL 0, 1, 2, 3, 8, 9, 10 y 11, además de NoData y valores no válidos de las bandas espectrales.</p>
+<p><strong>Resultado esperado:</strong> NDVI, clases, superficies y porcentajes se calculan solo con los píxeles válidos dentro de la geometría. Si no queda ningún píxel válido, el servicio informa un error explícito en lugar de presentar estadísticas vacías como si fueran un resultado normal.</p>
+<p><strong>Aclaración:</strong> La clase con NDVI menor que 0,05 se presenta como “Cuerpos de Agua”; ya no se etiqueta como “Agua / Sombras”, porque las sombras se filtran mediante SCL antes de clasificar.</p>
+<p><strong>Componentes relacionados:</strong> <code>services/raster_utils.py</code>, <code>services/real_satellite_service.py</code>, <code>app.py</code> y <code>agent/core.py</code>.</p>
+<h5>4. Máscara geométrica en el análisis de elevación y drenaje</h5>
+<p><strong>Necesidad:</strong> Los indicadores de pendiente, elevación y drenaje también deben corresponder al área seleccionada, aunque el cálculo del gradiente necesite el contexto que rodea al polígono.</p>
+<p><strong>Qué se cambió:</strong> Las estadísticas y las capas visuales del análisis DEM se restringen a las celdas válidas dentro del polígono. Para calcular el gradiente se conserva el contexto de la ventana BBox, de modo que el análisis no pierda información del terreno que rodea el límite.</p>
+<p><strong>Resultado esperado:</strong> El resultado cartográfico y los indicadores se limitan al área de interés, mientras que el cálculo de dirección/gradiente puede usar datos vecinos necesarios para su estimación.</p>
+<p><strong>Componentes relacionados:</strong> <code>services/drainage_service.py</code> y <code>services/raster_utils.py</code>.</p>
+<h5>5. Propagación de la geometría por la interfaz y el agente</h5>
+<p><strong>Necesidad:</strong> No alcanzaba con que la interfaz dibujara polígonos; la geometría debía llegar hasta los servicios que ejecutan los análisis, incluso cuando estos son invocados por el asistente.</p>
+<p><strong>Qué se cambió:</strong> La aplicación agrega la geometría activa al contexto del agente y las herramientas de cobertura, clasificación Sentinel-2 y drenaje aceptan y reenvían ese GeoJSON a sus servicios.</p>
+<p><strong>Resultado esperado:</strong> La ejecución directa desde la interfaz y la ejecución a través del agente usan la misma área de selección.</p>
+<p><strong>Componentes relacionados:</strong> <code>app.py</code>, <code>agent/prompts.py</code>, <code>tools/__init__.py</code>, <code>tools/land_cover.py</code>, <code>tools/single_date_classifier.py</code> y <code>tools/drainage.py</code>.</p>
+<h5>6. Conservación de los controles de seguridad y cuota</h5>
+<p><strong>Necesidad:</strong> Al incorporar GeoJSON en los argumentos de las herramientas, la validación del BBox y el límite de área no deben dejar de funcionar ni aceptar por error una solicitud excesivamente grande.</p>
+<p><strong>Qué se cambió:</strong> La validación extrae correctamente el BBox aunque el argumento también incluya una geometría GeoJSON anidada. Se mantiene la comprobación de la cuota de área del sandbox.</p>
+<p><strong>Resultado esperado:</strong> La geometría permite recortar los resultados, pero no reemplaza ni elude los controles de tamaño de consulta.</p>
+<p><strong>Componentes relacionados:</strong> <code>agent/security.py</code>.</p>
+<h5>7. Documentación técnica actualizada</h5>
+<p><strong>Qué se cambió:</strong> Se actualizaron el README y el informe técnico en Markdown para describir la selección por polígono, la máscara SCL, la estimación de superficie por celdas y el uso de la envolvente BBox para leer los rásteres. También se retiraron afirmaciones que describían un calce geométrico perfecto o una lectura directa del polígono que no correspondían al flujo implementado.</p>
+<p><strong>Archivos:</strong> <code>README.md</code> e <code>INFORME_INTEGRAL_TFI_ISBIA.md</code>.</p>
+<h5>8. Pruebas automatizadas</h5>
+<p><strong>Qué se agregó:</strong> Pruebas para verificar que:</p>
+<ul>
+<li>la máscara selecciona los centros de píxel que caen dentro del polígono;</li>
+<li>se rechaza una geometría que no contiene centros de píxel en la ventana ráster;</li>
+<li>SCL se alinea a 10 m con vecino más cercano;</li>
+<li>se excluyen nubes, NoData, píxeles inválidos y celdas fuera de la selección;</li>
+<li>el control de cuota continúa activo si el argumento incluye GeoJSON; y</li>
+<li>las herramientas de cobertura, clasificación individual y drenaje reenvían la geometría a sus servicios.</li>
+</ul>
+<p><strong>Archivos:</strong> <code>tests/test_raster_utils.py</code> y <code>tests/test_tool_geometry.py</code>.</p>
+<h5>9. Informe integral en formato DOCX sincronizado</h5>
+<p><strong>Necesidad:</strong> El documento Word todavía describía el NDVI con una categoría de “Agua / Sombras” y no explicaba que los análisis usan una máscara geométrica ni la clasificación SCL.</p>
+<p><strong>Qué se cambió:</strong> Se actualizaron los apartados 2.2 y 4.4 del informe. El primero ahora documenta la lectura y alineación de SCL, las clases excluidas y el cálculo de NDVI solo sobre píxeles válidos. El segundo explica por separado la ventana de lectura por BBox, la máscara por polígono, la estimación de superficie a resolución ráster y el uso de contexto BBox para el gradiente del DEM.</p>
+<p><strong>Resultado esperado:</strong> La versión Word ya no contradice el funcionamiento documentado en Markdown ni el comportamiento implementado en los servicios.</p>
+<p><strong>Archivo:</strong> <code>INFORME_INTEGRAL_TFI_ISBIA.docx</code>.</p>
+<h5>10. Explicaciones para configurar una clasificación</h5>
+<p><strong>Necesidad:</strong> Una persona sin experiencia podía encontrar confusas las opciones del diálogo “Configurar y Ejecutar Clasificación”, porque los nombres y controles no explicaban qué responde cada método.</p>
+<p><strong>Qué se cambió:</strong> Se reemplazaron los rótulos más técnicos por descripciones orientadas a la pregunta del usuario y se agregó ayuda contextual:</p>
+<ul>
+<li><strong>Tipos de cobertura del suelo:</strong> explica que ESA WorldCover y Esri consultan mapas anuales ya clasificados, qué representa cada fuente y que el año no equivale a una fecha puntual.</li>
+<li><strong>Estado de la vegetación en una fecha:</strong> explica en términos sencillos el uso de Sentinel-2 y NDVI, sus tres grupos de salida y que no identifica por sí solo el cultivo o la especie. También menciona el filtrado de nubes, sombras y píxeles inválidos con SCL.</li>
+<li><strong>Controles de tiempo y escena:</strong> aclara año frente a rango de fechas, nubosidad de escena frente a filtrado SCL por píxel, máximo de escenas candidatas y selección de una escena para procesar.</li>
+<li><strong>Área dibujada:</strong> distingue la envolvente BBox usada para acotar la consulta del polígono que recorta las estadísticas y el mapa final, y aclara que las hectáreas se estiman contando píxeles.</li>
+</ul>
+<p><strong>Archivo:</strong> <code>app.py</code>.</p>
+<p><strong>Resultado esperado:</strong> La persona puede elegir el análisis según la pregunta que quiere responder, entender los principales controles y saber qué esperar antes de ejecutar el procesamiento.</p>
+<h5>11. Aclaración de la estimación BBox y la resolución de 10 m</h5>
+<p><strong>Necesidad:</strong> El rótulo “BBox estimada (10m)” podía interpretarse como si la selección midiera 10 m o como si la superficie informada fuera el área exacta de un polígono.</p>
+<p><strong>Qué se cambió:</strong> En el mapa y en el diálogo de clasificación, se explica que el BBox es el rectángulo que rodea la forma dibujada; que 10 m es el tamaño aproximado del píxel usado como referencia para estimar ese rectángulo; y que, en polígonos, el BBox puede abarcar terreno exterior. También se aclara que las estadísticas y los rásteres se recortan al polígono y que el DEM trabaja a 30 m.</p>
+<p><strong>Archivo:</strong> <code>app.py</code>.</p>
+<p><strong>Resultado esperado:</strong> Al cambiar el tamaño de la selección, el usuario puede distinguir la resolución fija de píxel del número variable de píxeles y hectáreas estimadas.</p>
+<h5>12. Primera clasificación interactiva de cobertura</h5>
+<p><strong>Prueba realizada:</strong> Se ejecutó desde la interfaz la clasificación anual Esri / Impact Observatory 10 m para 2023 sobre el polígono confirmado por el usuario en British Columbia, Canadá.</p>
+<p><strong>Resultado observado:</strong> La envolvente BBox informaba 6.114,7 ha (611.466 píxeles de referencia). La clasificación dentro de la selección sumó 333.549 píxeles (aprox. 3.335,5 ha), recortados al polígono:</p>
+<ul>
+<li>Árboles (<code>Trees</code>): 314.056 píxeles, 3.140,6 ha, 94,16%.</li>
+<li>Agua (<code>Water</code>): 7.898 píxeles, 79,0 ha, 2,37%.</li>
+<li>Suelo desnudo (<code>Bare ground</code>): 7.302 píxeles, 73,0 ha, 2,19%.</li>
+<li>Pastizal (<code>Rangeland</code>): 4.293 píxeles, 42,9 ha, 1,29%.</li>
+</ul>
+<p><strong>Interpretación:</strong> La diferencia entre los píxeles de la envolvente y los clasificados dentro del polígono es consistente con el recorte por geometría. Las proporciones corresponden a las celdas clasificadas del polígono y pueden sumar 100,01% por redondeo. La clase fuente <code>Trees</code> identifica cobertura arbórea; la etiqueta de la interfaz no prueba por sí sola que el bosque sea nativo.</p>
+<p><strong>Resultado esperado:</strong> Confirmar visualmente que una clasificación interactiva llega al proveedor de datos, muestra estadísticas y limita el resultado a la selección dibujada.</p>
+<h5>13. Primera clasificación interactiva Sentinel-2 / NDVI</h5>
+<p><strong>Prueba realizada:</strong> Se procesó en la misma selección una escena Sentinel-2B del 30/10/2026, con 3,5% de nubosidad informada para la escena y umbral NDVI de 0,35. El procesamiento aplicó la máscara de calidad SCL.</p>
+<p><strong>Resultado observado:</strong> Sobre 2.822,2 ha de superficie válida clasificada, la app informó:</p>
+<ul>
+<li>Vegetación: 279,4 ha (9,9%).</li>
+<li>Suelo desnudo: 2.464,8 ha (87,34%).</li>
+<li>Agua: 78,0 ha (2,76%).</li>
+</ul>
+<p><strong>Interpretación:</strong> La nubosidad indicada corresponde a la escena completa, mientras que SCL filtra píxeles individuales con nubes, sombras y otras clases no válidas. Este resultado puntual no es directamente comparable con el mapa anual Esri 2023: difieren la fuente, la fecha de observación y los píxeles válidos usados.</p>
+<p><strong>Resultado esperado:</strong> Confirmar que Sentinel-2 puede calcular NDVI en una escena real, filtrar píxeles de mala calidad y presentar superficies limitadas a la geometría dibujada.</p>
+<h5>14. Primera prueba interactiva de drenaje y pendientes DEM</h5>
+<p><strong>Prueba realizada:</strong> Se ejecutó el análisis hidrológico de Copernicus DEM 30 m sobre la misma selección en British Columbia.</p>
+<p><strong>Resultado observado:</strong> La app presentó 3.327,6 ha de superficie válida; cotas de 820,4 a 1.219,6 m (desnivel de 399,2 m); pendiente media de 16,02% y máxima de 101,25%; y rumbo medio del flujo hacia el sureste (acimut 124,6°). La distribución por pendiente fue: plano 1,8% (58,6 ha), suave 4,5% (149,4 ha), moderado 19,7% (654,5 ha), fuerte 29,9% (995,5 ha) y muy fuerte 44,2% (1.469,5 ha). La interfaz calificó el riesgo de erosión hídrica como alto a severo.</p>
+<p><strong>Aclaración:</strong> La superficie informada depende de la grilla de 30 m y puede diferir de las estimaciones a 10 m. Durante la generación gráfica se registró el aviso <code>RuntimeWarning: invalid value encountered in sqrt</code> en el cálculo auxiliar de magnitud del flujo; las estadísticas y el panel se presentaron, pero queda pendiente investigar si el aviso afecta la visualización de los vectores.</p>
+<p><strong>Comprobación visual:</strong> En la vista ampliada se distinguieron las líneas de flujo y las zonas de pendiente dentro de la forma seleccionada; el área exterior al polígono quedó sin representar. El aviso no impidió que el gráfico se renderizara.</p>
+<p><strong>Resultado esperado:</strong> Confirmar que el análisis DEM se ejecuta en interfaz, limita sus estadísticas al área seleccionada y presenta indicadores topográficos e hidrológicos.</p>
+<h5>15. Pruebas de cobertura, Sentinel-2 y DEM en Valle Hermoso, Córdoba</h5>
+<p><strong>Selección:</strong> Polígono dibujado por el usuario en Valle Hermoso, departamento Punilla. La envolvente BBox estimó 465,6 ha (46.556 píxeles de referencia de 10 m; aprox. 4,7 km²).</p>
+<p><strong>Cobertura Esri / Impact Observatory 2023:</strong> La clasificación dentro de la geometría sumó 283,9 ha: Pastizal / Monte / Arbustal 158,2 ha (55,71%); Bosque Nativo / Árboles 120,5 ha (42,45%); y área urbana / construida 5,2 ha (1,84%).</p>
+<p><strong>Sentinel-2 / NDVI:</strong> Se procesó Sentinel-2C del 12/11/2026, nubosidad de escena 1,2% y umbral NDVI 0,35. Sobre 283,9 ha válidas, la interfaz informó vegetación activa 267,6 ha (94,26%), suelo desnudo 16,3 ha (5,74%) y agua 0 ha. El porcentaje de nubosidad es de la escena completa; SCL filtra píxeles individuales de mala calidad. La categoría de vegetación activa en una fecha no equivale a la clase anual de cobertura Esri.</p>
+<p><strong>Copernicus DEM 30 m:</strong> La superficie válida fue 285,4 ha; cotas de 820,9 a 1.213,6 m (desnivel de 392,7 m); pendiente media 26,49% y máxima 88,16%; rumbo de flujo predominante Oeste (acimut 248,5°). El gráfico clasificó aproximadamente 0,1% plano, 0,9% suave, 12,8% moderado, 19,4% fuerte y 66,9% muy fuerte (porcentajes redondeados); la app mostró riesgo de erosión hídrica alto a severo.</p>
+<p><strong>Interpretación y comprobación visual:</strong> Las superficies informadas por Esri, Sentinel-2 y el DEM fueron cercanas entre sí, con diferencias esperables por resolución y máscara de validez; ESA WorldCover produjo luego un total mayor, registrado en el apartado 16. En la vista ampliada, líneas de drenaje y zonas de pendiente quedaron dentro del polígono y el exterior no se representó. El aviso <code>RuntimeWarning: invalid value encountered in sqrt</code> volvió a aparecer durante el cálculo gráfico auxiliar; no impidió mostrar indicadores ni gráfico.</p>
+<h5>16. Clasificación interactiva ESA WorldCover en Valle Hermoso</h5>
+<p><strong>Prueba realizada:</strong> Se ejecutó ESA WorldCover 10 m del año 2021 sobre el mismo polígono dibujado en Valle Hermoso.</p>
+<p><strong>Resultado observado:</strong> La interfaz informó Bosque Nativo / Árboles 295,3 ha (76,34%), Matorral / Arbustal 53,9 ha (13,93%), Pastizal / Sabana 36,6 ha (9,47%) y Área Urbana / Construida 1,0 ha (0,26%); total clasificado aproximado de 386,8 ha.</p>
+<p><strong>Comparación y cautela:</strong> La interfaz informó 386,8 ha para ESA frente a 283,9 ha en Esri y Sentinel-2/NDVI. La diferencia se debió principalmente a que el cálculo asumía una superficie de 0,01 ha por píxel para ESA y Esri por igual; la grilla geográfica de ESA tiene menor área física por píxel en esta latitud. La corrección y sus límites se documentan en el apartado 20. Las leyendas de ESA y Esri tampoco son equivalentes, por lo que sus proporciones por clase requieren cautela.</p>
+<h5>17. Comparación Esri y ESA WorldCover del mismo año</h5>
+<p><strong>Prueba realizada:</strong> Se ejecutó Esri / Impact Observatory 10 m LULC del año 2021 sobre el mismo polígono de Valle Hermoso ya usado para ESA WorldCover 2021.</p>
+<p><strong>Resultado observado:</strong> Esri informó Pastizal / Monte / Arbustal 186,7 ha (65,76%), Bosque Nativo / Árboles 91,7 ha (32,30%) y Área Urbana / Construida 5,5 ha (1,94%), con un total de 283,9 ha.</p>
+<p><strong>Comparación y cautela:</strong> Al igualar el año y mantener el polígono, la app seguía mostrando 386,8 ha para ESA y 283,9 ha para Esri. Esta diferencia nominal se explicaba principalmente por usar 0,01 ha por píxel en ambas fuentes, pese a sus diferentes sistemas de coordenadas y áreas físicas de celda. La corrección se detalla en el apartado 20; las categorías de las dos leyendas tampoco son equivalentes.</p>
+<h5>18. Esri 2021 en un segundo polígono: Los Puestos, Tucumán</h5>
+<p><strong>Selección:</strong> Nuevo polígono en Los Puestos, departamento Leales, Tucumán. El BBox de referencia estimó 29.446,6 ha; es la superficie de la envolvente, no el área exacta del polígono.</p>
+<p><strong>Resultado observado:</strong> Esri / Impact Observatory 10 m LULC 2021 mostró en las tarjetas principales Bosque Nativo / Árboles 9.037,4 ha (43,41%), Cuerpos de Agua 5.834,6 ha (28,02%), Pastizal / Monte / Arbustal 3.844,5 ha (18,46%) y Humedales / Vegetación Inundable 1.716,8 ha (8,25%). Estas cuatro clases suman 98,14%; las clases restantes se detallan en el apartado 19.</p>
+<p><strong>Comprobación posterior:</strong> ESA WorldCover 2021 se ejecutó sobre el mismo polígono; los resultados y la comparación se registran en el apartado 19.</p>
+<h5>19. Comparación ESA y Esri 2021 en Los Puestos</h5>
+<p><strong>Prueba realizada:</strong> Se ejecutó ESA WorldCover 2021 sobre el mismo polígono de Los Puestos usado para Esri 2021.</p>
+<p><strong>Desglose completo ESA observado:</strong></p>
+<ul>
+<li>Árboles: 1.281.723 píxeles, 12.817,2 ha (46,83%).</li>
+<li>Cuerpos de agua: 791.257 píxeles, 7.912,6 ha (28,91%).</li>
+<li>Cultivos agrícolas: 230.225 píxeles, 2.302,2 ha (8,41%).</li>
+<li>Pastizal / sabana: 222.505 píxeles, 2.225,0 ha (8,13%).</li>
+<li>Matorral / arbustal: 204.364 píxeles, 2.043,6 ha (7,47%).</li>
+<li>Suelo desnudo / barbecho: 4.864 píxeles, 48,6 ha (0,18%).</li>
+<li>Área urbana / construida: 1.017 píxeles, 10,2 ha (0,04%).</li>
+<li>Humedales herbáceos: 787 píxeles, 7,9 ha (0,03%).</li>
+</ul>
+<p><strong>Desglose completo Esri observado:</strong></p>
+<ul>
+<li>Árboles: 903.739 píxeles, 9.037,4 ha (43,41%).</li>
+<li>Cuerpos de agua: 583.455 píxeles, 5.834,6 ha (28,02%).</li>
+<li>Pastizal / monte / arbustal: 384.448 píxeles, 3.844,5 ha (18,46%).</li>
+<li>Humedales / vegetación inundable: 171.680 píxeles, 1.716,8 ha (8,25%).</li>
+<li>Cultivos agrícolas: 21.724 píxeles, 217,2 ha (1,04%).</li>
+<li>Área urbana / construida: 13.703 píxeles, 137,0 ha (0,66%).</li>
+<li>Suelo desnudo / barbecho: 3.293 píxeles, 32,9 ha (0,16%).</li>
+</ul>
+<p><strong>Comparación y cautela:</strong> ESA suma 2.736.742 píxeles y Esri 2.082.042 píxeles dentro de sus respectivas grillas y máscaras. Las áreas que la app calculó con 0,01 ha por píxel no son directamente comparables: la grilla ESA está en grados y sus celdas representan menos de 100 m² en esta latitud. Aplicando el área física aproximada de celda ESA, la superficie queda en torno a 20.815 ha, frente a 20.820 ha de Esri. El análisis del apartado 20 explica la conversión; la diferencia residual es compatible con los bordes rasterizados y el área variable de las celdas geográficas.</p>
+<h5>20. Verificación de grilla, área física por píxel y máscara</h5>
+<p><strong>Recorrido del código:</strong> <code>classify_with_esa_worldcover</code> transforma la geometría GeoJSON al CRS del ráster y crea una máscara con <code>geometry_mask(..., all_touched=False)</code>, que incluye celdas cuyo centro cae dentro del polígono. Para las estadísticas combina esa máscara con la máscara NoData del ráster y excluye el valor cero. El conteo de clases se realiza sobre esos píxeles válidos.</p>
+<p><strong>Metadatos STAC de Los Puestos:</strong> El ítem Esri 2021 seleccionado fue <code>20J-2021</code>, con asset en EPSG:32720 y una grilla proyectada de 10 × 10 m. El ítem ESA 2021 fue <code>ESA_WorldCover_10m_2021_v200_S30W066</code>, con asset en EPSG:4326 y transformación de 0,000083333333 grados por píxel (0,3 segundos de arco). Por lo tanto, sus celdas no representan la misma superficie física aunque ambas colecciones se describan como “10 m”.</p>
+<p><strong>Cálculo para Los Puestos:</strong> A la latitud central aproximada de −27,469265°, una celda ESA equivale a unos 8,2366 × 9,2342 m, aproximadamente 0,00760591 ha. Aplicado a 2.736.742 píxeles, resulta en cerca de 20.815,4 ha. Esri suma 2.082.042 celdas de 100 m², equivalentes a 20.820,4 ha. La diferencia corregida es de unos 5 ha (0,024%), en lugar de las 6.547 ha que sugería multiplicar ambas cuentas por 0,01 ha.</p>
+<p><strong>Comprobación de consistencia en Valle Hermoso:</strong> A la latitud central aproximada de −31,148916°, una celda ESA equivale a unos 7,9463 × 9,2393 m o 0,00734185 ha. Aplicado a los aproximadamente 38.680 píxeles que corresponden a las 386,8 ha reportadas, resulta en 284,0 ha, prácticamente igual a las 283,9 ha de Esri. La superficie por celda cambia con la latitud; estos cálculos son aproximaciones geodésicas locales.</p>
+<p><strong>Conclusión:</strong> La diferencia observada en hectáreas no demuestra un error del recorte geométrico. El código aplica la geometría a cada grilla; el aparente exceso de superficie ESA se explica principalmente por convertir todas las celdas a 0,01 ha. Las cantidades de píxeles y los porcentajes entre fuentes no deben compararse como si cada celda tuviera igual área. No se modificó código durante la investigación.</p>
+<h5>21. Cálculo de hectáreas según el área física de cada celda</h5>
+<p><strong>Necesidad:</strong> Convertir cada celda de ESA WorldCover a 0,01 ha sobreestima el área porque su ráster está en EPSG:4326; las celdas expresadas en grados cubren menos superficie física y esta varía con la latitud.</p>
+<p><strong>Qué se cambió:</strong> Las hectáreas y los porcentajes de ESA y Esri ahora se calculan ponderando las celdas por su área física. Se mantienen los conteos de celdas por clase. La interfaz informa el CRS y el rango de área de las celdas, aclara que los conteos no se comparan directamente entre fuentes y presenta una etiqueta neutral para la cantidad de celdas. Los ejes del gráfico también dejaron de afirmar que cada píxel equivale a 10 m.</p>
+<p><strong>Cómo funciona:</strong> Para rásteres proyectados se obtiene el área mediante el determinante de la transformación y el factor lineal de unidades del CRS. Para EPSG:4326 se calcula el área elipsoidal de cada fila a partir de sus límites de latitud. Las superficies y porcentajes por clase se suman con esa ponderación.</p>
+<p><strong>Componentes relacionados:</strong> <code>services/raster_utils.py</code>, <code>services/real_satellite_service.py</code>, <code>app.py</code>, <code>agent/core.py</code> y <code>tests/test_raster_utils.py</code>.</p>
+<p><strong>Verificación:</strong> Se ejecutaron 11 pruebas unitarias, incluyendo grillas proyectadas de 10 × 10 m, área geográfica variable por fila y suma ponderada por máscara; todas pasan. <code>compileall</code> y <code>git diff --check</code> finalizaron sin errores.</p>
+<h5>22. Comparación ESA y Esri 2021 en Los Puestos</h5>
+<p><strong>Área total:</strong> Para el mismo polígono, ESA WorldCover contó 2.736.742 celdas y Esri 2.082.042. Al ponderar por el área física de sus respectivas grillas, las superficies resultaron aproximadamente 20.815 ha y 20.820 ha, una diferencia cercana a 5 ha (0,02%). La diferencia grande en el número de celdas no representa una diferencia equivalente en superficie.</p>
+<p><strong>Diferencias por cobertura:</strong> ESA informó 9.750,2 ha de árboles (46,84%) frente a 9.037,4 ha de árboles en Esri (43,41%); 6.016,9 ha de agua (28,91%) frente a 5.834,5 ha (28,02%); y 1.751,0 ha de cultivos (8,41%) frente a 217,2 ha (1,04%). Como agrupación aproximada, pastizal y matorral de ESA suman 3.246,4 ha (15,60%), frente a 3.844,5 ha (18,46%) de “Rangeland” de Esri. Las áreas urbanas/construidas fueron 7,7 ha (0,04%) en ESA y 137,0 ha (0,66%) en Esri; suelo desnudo, 37,0 ha y 32,9 ha, respectivamente.</p>
+<p><strong>Interpretación:</strong> La similitud de superficies totales confirma el efecto de las grillas en el conteo, pero las diferencias por clase muestran desacuerdos de clasificación entre los productos. Las leyendas no son idénticas: en particular, “Humedales” de ESA y “Vegetación inundable” de Esri no se consideran equivalentes directas. Sin datos de referencia en terreno no se puede determinar cuál clasificación es más correcta.</p>
+<p><strong>Componentes relacionados:</strong> resultados de ESA WorldCover 2021 y Esri / Impact Observatory 2021 en la aplicación, sobre el polígono de Los Puestos.</p>
+<h5>23. Comparación ESA y Esri 2021 en Valle Hermoso</h5>
+<p><strong>Área total y grillas:</strong> Sobre la selección activa en Valle Hermoso, ESA mostró 37.870 celdas y un área física de 73,42–73,44 m² por celda (EPSG:4326), con cerca de 278 ha sumando las clases. Esri mostró 27.797 celdas de 100 m² (EPSG:32720), equivalentes a 277,97 ha. Las superficies totales son prácticamente iguales pese al distinto conteo.</p>
+<p><strong>Diferencias por cobertura:</strong> ESA clasificó 131,4 ha de árboles (47,26%), frente a 24,4 ha (8,79%) de Esri. Pastizal y matorral de ESA suman aproximadamente 143,0 ha (51,43%), frente a 223,2 ha (80,30%) de “Rangeland” de Esri, una equivalencia aproximada. ESA mostró 3,5 ha urbanas/construidas (1,26%) y 0,1 ha de cultivos (0,04%); Esri mostró 30,4 ha urbanas/construidas (10,92%) y no presentó celdas de cultivos en el desglose observado.</p>
+<p><strong>Interpretación:</strong> La concordancia de superficie total vuelve a validar el cálculo por área física, pero la diferencia de composición por clases es sustancial. Las grillas explican por qué varía el conteo; no explican por sí solas el desacuerdo temático. Sin una referencia independiente no se puede decidir cuál producto representa mejor el terreno.</p>
+<p><strong>Componentes relacionados:</strong> resultados de ESA WorldCover 2021 y Esri / Impact Observatory 2021 en la aplicación, sobre la selección activa de Valle Hermoso.</p>
+<h5>24. Comparación simultánea de ESA y Esri</h5>
+<p><strong>Necesidad:</strong> Al ejecutar una segunda clasificación, el resultado anterior se reemplazaba en la interfaz, lo que obligaba a comparar manualmente los mapas y las tablas.</p>
+<p><strong>Qué se cambió:</strong> La sesión conserva por separado los últimos resultados ESA y Esri para el mismo año y selección. Cuando están disponibles ambos, muestra sus superficies, CRS, tamaño físico de celda, conteos, tablas y mapas en columnas, además de una tabla de diferencias por grupos temáticos.</p>
+<p><strong>Cómo funciona:</strong> La comparación se habilita solo si coinciden el año, el BBox y la geometría seleccionada. Cambiar o limpiar el área reinicia el par; ejecutar un año distinto tampoco mezcla resultados. Los grupos temáticos indican cuando las leyendas son aproximadas o no equivalentes.</p>
+<p><strong>Componentes relacionados:</strong> <code>app.py</code>, <code>services/landcover_comparison.py</code>, <code>tests/test_landcover_comparison.py</code> y <code>ideas por hacer grupo6.txt</code>.</p>
+<p><strong>Verificación:</strong> Se ejecutaron 13 pruebas unitarias, compilación sintáctica y <code>git diff --check</code>. También se volvió a ejecutar Esri y ESA 2021 sobre la misma selección de Valle Hermoso; la interfaz mostró ambas tablas y mapas y la comparación temática.</p>
+<h5>25. Resumen enfocado de urbanización</h5>
+<p><strong>Necesidad:</strong> Consultar la superficie construida y su porcentaje por separado, sin reemplazar ni ocultar la clasificación completa de cobertura.</p>
+<p><strong>Qué se cambió:</strong> Se agregó un panel desplegable para ver las hectáreas y el porcentaje construido de ESA o Esri. Cuando están disponibles ambos resultados para la misma selección y año, el panel muestra los dos valores y la diferencia en hectáreas y puntos porcentuales.</p>
+<p><strong>Cómo funciona:</strong> El resumen reutiliza las clases construidas de los resultados existentes (código 50 de ESA y código 7 de Esri); no lanza un clasificador nuevo. Si el desglose no contiene esa clase, informa cero. La comparación conserva la advertencia de que las fuentes pueden discrepar y no valida cuál es más precisa.</p>
+<p><strong>Componentes relacionados:</strong> <code>app.py</code>, <code>services/landcover_comparison.py</code>, <code>tests/test_landcover_comparison.py</code> e <code>ideas por hacer grupo6.txt</code>.</p>
+<p><strong>Verificación:</strong> Las 16 pruebas unitarias pasan, incluyendo extracción de ambas clases construidas, clase ausente y colección desconocida. También pasan la compilación sintáctica de <code>app.py</code>, <code>services</code> y <code>tests</code>, y <code>git diff --check</code>.</p>
+<h5>26. Apartado completo de urbanización</h5>
+<p><strong>Necesidad:</strong> El resumen inicial de hectáreas construidas no separaba el análisis urbano del resto de coberturas ni permitía estudiar manchas, distribución espacial o cambios entre años.</p>
+<p><strong>Qué se cambió:</strong> Se agregó una pestaña independiente de Urbanización junto a Coberturas e Hidrología. Distingue superficie construida y no construida, permite resaltar ambas en el mapa principal y muestra dos vistas paralelas: el mapa temático verde/rojo y la misma clasificación sobre calles de OpenStreetMap. Las celdas rojas son clases de cobertura, no huellas individuales de viviendas. Informa manchas conectadas de ocho vecinos con superficie y centroide, y resume los resultados en una cuadrícula relativa de 4 × 4 sectores.</p>
+<p><strong>Evolución y expansión:</strong> Se pueden seleccionar varios años disponibles de Esri; la interfaz grafica hectáreas y porcentaje construido por año y genera un mapa temático de píxeles nuevos o perdidos entre el primero y el último, junto a una segunda vista con los mismos cambios sobre imágenes satelitales Esri, centrada en la extensión comparada. La comparación alinea las grillas, usa solo la superficie válida común y comprueba que la fuente y el año devueltos coincidan con lo solicitado.</p>
+<p><strong>Exportación y límites:</strong> El CSV incluye fuente, año, balance urbano/no urbano, manchas principales, sectores y métricas de cambio. La clase de cobertura no equivale a huellas de edificios: una transición anual detectada no confirma por sí sola una construcción o demolición. La cuadrícula 4 × 4 es relativa al ráster, no a manzanas o límites administrativos.</p>
+<p><strong>Componentes relacionados:</strong> <code>app.py</code>, <code>services/real_satellite_service.py</code>, <code>services/urbanization_analysis.py</code>, <code>tests/test_urbanization_analysis.py</code> e <code>ideas por hacer grupo6.txt</code>.</p>
+<p><strong>Verificación:</strong> Las 19 pruebas unitarias pasan, incluida la separación de manchas diagonales, la comparación de áreas nuevas/perdidas sobre píxeles válidos comunes y el CSV. También pasan compilación sintáctica, diagnósticos de Pylance y <code>git diff --check</code>.</p>
+<h5>27. Comparación urbana entre fuentes y contexto de OpenStreetMap</h5>
+<p><strong>Comparación ESA / Esri:</strong> En la pestaña Urbanización se agregó un mapa satelital con el acuerdo y desacuerdo de las clases construidas de ESA WorldCover y Esri para el mismo año y selección. Esri se alinea a la grilla de ESA con vecino más cercano; las superficies se limitan a los píxeles válidos comunes y se calculan con área física por fila. El mapa distingue acuerdo construido, acuerdo no construido, construido solo por ESA y construido solo por Esri. El desacuerdo describe diferencias entre productos, no cuál es más preciso.</p>
+<p><strong>Huellas de edificios:</strong> Se pueden consultar y dibujar polígonos de edificios mapeados en OpenStreetMap sobre imágenes satelitales Esri. La búsqueda se inicia manualmente, se recorta a la geometría elegida, se conserva en caché durante una hora y se limita a áreas de hasta 250 km², respuestas de 20 MB y 25.000 elementos. La capa incluye atribución OSM y advierte que no es catastro ni verificación oficial; se consultan huellas mapeadas como vías OSM (<code>ways</code>), por lo que la cobertura puede ser incompleta.</p>
+<p><strong>Clasificación vial:</strong> En el mismo mapa se pueden activar capas por tipo de vía (<code>highway</code>) y consultar recuentos por clase y superficie. La superficie se marca pavimentada o no pavimentada únicamente si OSM informa <code>surface</code>; un <code>track</code> no se asume de tierra cuando falta esa etiqueta. Las vías no son un inventario oficial y su cobertura también puede variar.</p>
+<p><strong>Componentes relacionados:</strong> <code>app.py</code>, <code>services/urbanization_analysis.py</code>, <code>services/openstreetmap_features.py</code>, <code>tests/test_urbanization_analysis.py</code> y <code>tests/test_openstreetmap_features.py</code>.</p>
+<p><strong>Verificación:</strong> 26 pruebas unitarias pasan, incluidas la alineación de grillas de distinta resolución, el área común, el recorte de huellas al polígono y la clasificación vial basada en etiquetas explícitas. También pasan la compilación sintáctica y <code>git diff --check</code>. No se hizo una consulta en vivo a Overpass ni una validación visual en navegador.</p>
+<h5>28. Consulta OSM en vivo, longitudes viales e informe HTML</h5>
+<p><strong>Consulta real:</strong> Se probó Overpass en una ventana pequeña de Valle Hermoso, Córdoba (BBox <code>[-64.49, -31.12, -64.48, -31.11]</code>). La respuesta devolvió 591 huellas de edificios y 114 tramos viales; se recibió la fecha base OSM y atributos de tipo y superficie. La consulta en vivo confirma el servicio y el parseo, pero no sustituye la comprobación visual en el navegador.</p>
+<p><strong>Longitudes viales:</strong> Cada vía se recorta primero a la geometría seleccionada y su longitud se calcula segmento a segmento con distancia geodésica aproximada. La interfaz resume kilómetros por tipo de vía y por superficie etiquetada, además del conteo de tramos. En la consulta de prueba resultaron 27.333 km; 20.496 km quedaron como superficie no especificada, por lo que no se infieren como camino de tierra.</p>
+<p><strong>Informe y mapa:</strong> Se agregó un informe HTML descargable con metadatos de fuente/año/CRS/BBox, resumen urbano, tabla OSM de edificios, vías y kilómetros, limitaciones, y mapas temáticos PNG embebidos cuando están disponibles. En el mapa, cada tipo de vía se puede activar por separado; empiezan ocultos para reducir saturación. La leyenda separa color de tipo vial de las etiquetas de superficie.</p>
+<p><strong>Componentes relacionados:</strong> <code>app.py</code>, <code>services/openstreetmap_features.py</code>, <code>services/urbanization_report.py</code>, <code>tests/test_openstreetmap_features.py</code> y <code>tests/test_urbanization_report.py</code>.</p>
+<p><strong>Verificación:</strong> 29 pruebas unitarias pasan, incluida la distancia de un segmento de un grado, la longitud tras recortar al polígono, las longitudes agregadas por tipo/superficie, el informe HTML autocontenido y el escape de valores externos. Compilación y <code>git diff --check</code> correctos. La consulta en vivo devolvió 591 edificios, 114 vías y metadatos de fecha base OSM.</p>
+<h4>Verificación realizada</h4>
+<ul>
+<li><code>python -m unittest discover -s tests -v</code>: 29 pruebas pasan.</li>
+<li><code>python -m compileall -q app.py services tests</code>: compilación sintáctica correcta.</li>
+<li><code>git diff --check</code>: sin errores de formato en el diff.</li>
+<li>La explicación nueva del BBox y los píxeles de 10 m se comprobó en la interfaz local tras recargar la aplicación.</li>
+<li>La clasificación de cobertura Esri / Impact Observatory 2023 se completó en la app local; se verificaron los porcentajes, superficies y conteos de píxeles dentro del polígono.</li>
+<li>La clasificación Sentinel-2B / NDVI del 30/10/2026 se completó en la misma selección; se verificaron el umbral aplicado y las superficies válidas por categoría.</li>
+<li>El análisis interactivo Copernicus DEM 30 m presentó la superficie válida, cotas, pendientes, dirección de flujo y distribución de pendientes para la selección.</li>
+<li>La vista ampliada del gráfico DEM mostró líneas de flujo y zonas de pendiente dentro de la geometría seleccionada.</li>
+<li>En Valle Hermoso se completaron Esri 2023, Sentinel-2C / NDVI del 12/11/2026 y Copernicus DEM 30 m; la vista ampliada confirmó que los gráficos se recortan al polígono.</li>
+<li>ESA WorldCover 2021 y Esri 2021 se compararon en Valle Hermoso; la diferencia nominal de hectáreas se explicó por el área física distinta de los píxeles ESA en EPSG:4326.</li>
+<li>Esri 2021 se ejecutó en un segundo polígono de Los Puestos, Tucumán, como preparación para repetir allí la comparación con ESA.</li>
+<li>Se abrieron los desgloses completos de ESA y Esri 2021 en Los Puestos y se verificaron las superficies y cantidades de píxeles por clase; los metadatos STAC confirmaron sus grillas y CRS distintos.</li>
+<li>Se abrió el diálogo en la aplicación local y se verificaron las explicaciones de los modos de cobertura y Sentinel-2; no se lanzó una nueva clasificación durante esta comprobación.</li>
+<li>El DOCX actualizado se pudo volver a abrir y se verificó que conserva los estilos de títulos y viñetas; las afirmaciones antiguas sobre “Agua / Sombras” y calce geométrico perfecto ya no aparecen.</li>
+<li>Se realizaron pruebas integradas con datos reales de Sentinel-2, ESA WorldCover y Copernicus DEM; los resultados quedaron recortados a la geometría seleccionada.</li>
+<li>La consulta real al catálogo STAC confirmó que las escenas Sentinel-2 probadas disponen del asset SCL.</li>
+<li>La aplicación local respondió HTTP 200. Como la clave disponible no estaba registrada en esta copia, se autorizaron tres reingresos con credenciales temporales locales de rol usuario, cada una limitada a 5 consultas. Las credenciales se eliminaron del almacén tras iniciar sesión; la sesión actual permanece activa con la última credencial ya retirada. Las pruebas interactivas de los apartados 12 a 20 se ejecutaron desde la interfaz durante estos reingresos.</li>
+</ul>
+<h4>Estado de publicación</h4>
+<p>Los cambios descritos están en el árbol de trabajo local. No se creó un commit ni se enviaron cambios al repositorio remoto. Las versiones Markdown y DOCX del informe integral están sincronizadas en los apartados actualizados.</p>
+<h4>Cómo registrar los próximos cambios</h4>
+<p>Para cada nueva mejora, agregar una sección al principio de <strong>“Cambios realizados”</strong> con:</p>
+<ol>
+<li><strong>Necesidad:</strong> qué problema o limitación motivó el cambio.</li>
+<li><strong>Qué se cambió:</strong> comportamiento nuevo o corregido.</li>
+<li><strong>Cómo funciona:</strong> detalle técnico necesario para entenderlo.</li>
+<li><strong>Resultado esperado:</strong> qué cambia para el usuario o para el análisis.</li>
+<li><strong>Componentes relacionados:</strong> archivos o módulos modificados.</li>
+<li><strong>Verificación:</strong> pruebas, comandos o comprobaciones ejecutadas y sus resultados.</li>
+</ol>
+</section>
+
+<footer>Informe de avance individual · Grupo 6 · Jaco Ciollaro · 16/12/2026</footer>
+</body>
+</html>

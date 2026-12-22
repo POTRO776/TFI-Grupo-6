@@ -1,0 +1,39 @@
+1-poner alturas, latitudes algo así
+4- ✅ Implementado en Urbanización: vías por etiqueta `highway` y superficie por `surface` explícita de OpenStreetMap; si falta, se muestra como no especificada (no se infiere que un `track` sea de tierra).
+5-comparación de superficie; el desacuerdo restante es principalmente temático. Para saber cuál refleja mejor el terreno, habría que comparar visualmente los mapas con imágenes de referencia o datos de campo.
+
+Observaciones para planificar:
+- Idea 1: la app ya muestra cotas mínima y máxima y desnivel en el análisis DEM; las coordenadas del BBox también aparecen. Falta precisar si se quieren coordenadas del centro, de puntos altos/bajos u otra medida.
+- Idea 4: la capa de caminos ya está implementada en Urbanización. La identificación de caminos de tierra depende de que OpenStreetMap tenga una etiqueta `surface` explícita.
+- Idea 5: validación con imágenes de referencia o datos de campo, pospuesta para otro momento por requerir más investigación.
+
+Ideas adicionales propuestas:
+6-mapa que destaque dónde ESA y Esri asignan clases diferentes, como apoyo visual a la comparación (sin afirmar cuál es correcta). Ya se muestra el acuerdo/desacuerdo de la clase construida; queda pendiente extenderlo a todas las clases de cobertura.
+7-exportar un resumen de análisis y sus tablas a CSV/Excel, incluyendo fuente, año, polígono, CRS y área física de celda.
+
+Mejoras de urbanización implementadas:
+- Huellas de edificios de OpenStreetMap en la vista satelital, con cobertura variable y sin valor catastral.
+- Mapa de acuerdo/desacuerdo de urbanización ESA vs. Esri para año y selección comunes.
+
+Ideas nuevas para mejorar y optimizar el proyecto:
+
+Pulir urbanización y OpenStreetMap:
+8- ✅ Implementado: mostrar kilómetros geodésicos aproximados por tipo de vía y superficie, además del recuento de tramos. Mantener como "sin dato" las superficies que OSM no informa.
+9- ✅ Implementado: colores por tipo vial, capas activables, leyenda y explicación breve. Las capas viales comienzan ocultas para evitar saturación.
+10-añadir indicadores de contexto: edificios mapeados por km² y densidad de vías, aclarando que OSM puede estar incompleto y no es catastro.
+
+Fortalecer el análisis:
+11-validar las clasificaciones con puntos de referencia o imágenes elegidas y reportar precisión, exhaustividad e IoU, sin asumir que ESA o Esri son siempre correctos.
+12-ampliar el análisis temporal con una línea de tiempo o matriz de transiciones, separando crecimiento neto del área que cambió de clase.
+13- ✅ Implementado en HTML: informe descargable con mapas temáticos, área, fuente, año, CRS, métodos y limitaciones; se conserva el CSV para los datos detallados.
+
+Optimizar la aplicación:
+14-evitar cálculos repetidos: reutilizar resultados de ráster y reproyecciones mientras no cambien el área, fuente o año.
+15-cargar mapas pesados solo cuando se soliciten y simplificar geometrías únicamente para mostrarlas, conservando los datos originales para los cálculos.
+16-probar fallos y casos vacíos de OSM: servicio caído, área muy grande, sin huellas o sin datos de superficie; mostrar mensajes claros.
+
+Orden sugerido para continuar:
+1- ✅ Consulta real a Overpass probada en un área pequeña de Valle Hermoso.
+2- ✅ Kilómetros por categoría de vía y superficie agregados.
+3- ✅ Informe HTML descargable agregado.
+4- ✅ Leyenda y controles de capas OSM pulidos.
